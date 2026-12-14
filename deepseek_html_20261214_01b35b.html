@@ -1,0 +1,916 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>МФК Спарта Иркутск — Официальный сайт</title>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: спортивный шрифт -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #f8f9fa;
+            color: #1e1e2f;
+            line-height: 1.6;
+        }
+
+        /* Цветовая схема клуба: красно-белый, темно-синий акцент */
+        :root {
+            --sparta-red: #c8102e;
+            --sparta-dark: #0a0a1a;
+            --sparta-white: #ffffff;
+            --sparta-gray: #e9ecef;
+            --sparta-accent: #1e3a8a;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        /* Шапка */
+        header {
+            background-color: var(--sparta-dark);
+            color: white;
+            padding: 15px 0;
+            border-bottom: 5px solid var(--sparta-red);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            background: var(--sparta-red);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            font-weight: 900;
+            color: white;
+            box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.4);
+        }
+
+        .logo-text h1 {
+            font-size: 26px;
+            font-weight: 800;
+            letter-spacing: 1px;
+            line-height: 1.1;
+        }
+
+        .logo-text span {
+            color: var(--sparta-red);
+            font-size: 14px;
+            font-weight: 600;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+            padding-bottom: 5px;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 3px;
+            background-color: var(--sparta-red);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        nav a:hover {
+            color: var(--sparta-red);
+        }
+
+        /* Герой-блок */
+        .hero {
+            background: linear-gradient(135deg, rgba(10, 10, 26, 0.92), rgba(10, 10, 26, 0.8)), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?q=80&w=2070&auto=format') no-repeat center center/cover;
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            border-bottom: 8px solid var(--sparta-red);
+        }
+
+        .hero h2 {
+            font-size: 64px;
+            font-weight: 900;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 15px;
+            text-shadow: 3px 3px 0 rgba(200, 16, 46, 0.6);
+        }
+
+        .hero h2 span {
+            color: var(--sparta-red);
+        }
+
+        .hero p {
+            font-size: 22px;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            font-weight: 400;
+            opacity: 0.9;
+        }
+
+        .hero .motto {
+            font-size: 20px;
+            font-weight: 700;
+            letter-spacing: 4px;
+            background: rgba(200, 16, 46, 0.7);
+            display: inline-block;
+            padding: 8px 30px;
+            border-radius: 40px;
+            margin-top: 20px;
+            text-transform: uppercase;
+        }
+
+        /* Секции */
+        section {
+            padding: 70px 0;
+        }
+
+        .section-title {
+            font-size: 38px;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 0;
+            width: 70%;
+            height: 5px;
+            background: var(--sparta-red);
+        }
+
+        .section-title i {
+            color: var(--sparta-red);
+            margin-right: 12px;
+        }
+
+        /* О клубе */
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-text p {
+            margin-bottom: 20px;
+            font-size: 17px;
+            color: #2d2d44;
+        }
+
+        .about-text .highlight {
+            font-weight: 700;
+            color: var(--sparta-red);
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 25px;
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            border-left: 8px solid var(--sparta-red);
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 42px;
+            font-weight: 900;
+            color: var(--sparta-red);
+            line-height: 1;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #4a4a6a;
+        }
+
+        /* Состав */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 30px;
+        }
+
+        .player-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border-bottom: 5px solid transparent;
+            text-align: center;
+            padding: 30px 15px 25px;
+        }
+
+        .player-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 35px rgba(200, 16, 46, 0.15);
+            border-bottom-color: var(--sparta-red);
+        }
+
+        .player-avatar {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #f0f0f5, #ffffff);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            border: 4px solid var(--sparta-red);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 55px;
+            color: var(--sparta-red);
+        }
+
+        .player-name {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 5px;
+        }
+
+        .player-position {
+            display: inline-block;
+            background: var(--sparta-red);
+            color: white;
+            font-size: 12px;
+            font-weight: 700;
+            padding: 4px 16px;
+            border-radius: 30px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+
+        .player-number {
+            font-size: 26px;
+            font-weight: 900;
+            color: var(--sparta-dark);
+            opacity: 0.2;
+            line-height: 1;
+        }
+
+        /* Расписание */
+        .matches-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .match-item {
+            background: white;
+            border-radius: 15px;
+            padding: 20px 30px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.03);
+            border-left: 6px solid var(--sparta-red);
+            transition: transform 0.2s;
+        }
+
+        .match-item:hover {
+            transform: scale(1.01);
+            background: #fffbfc;
+        }
+
+        .match-date {
+            font-weight: 700;
+            color: var(--sparta-red);
+            font-size: 16px;
+            min-width: 120px;
+        }
+
+        .match-teams {
+            font-size: 20px;
+            font-weight: 800;
+            flex: 1;
+            text-align: center;
+        }
+
+        .match-teams .vs {
+            color: var(--sparta-red);
+            margin: 0 10px;
+            font-size: 18px;
+        }
+
+        .match-location {
+            font-size: 14px;
+            color: #5a5a7a;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 160px;
+        }
+
+        .match-location i {
+            color: var(--sparta-red);
+        }
+
+        /* Турнирная таблица */
+        .table-wrapper {
+            overflow-x: auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            padding: 5px;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 16px;
+            min-width: 700px;
+        }
+
+        th {
+            background: var(--sparta-dark);
+            color: white;
+            font-weight: 700;
+            padding: 18px 15px;
+            text-align: left;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 1px;
+        }
+
+        th:first-child {
+            border-radius: 15px 0 0 0;
+        }
+
+        th:last-child {
+            border-radius: 0 15px 0 0;
+        }
+
+        td {
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            font-weight: 500;
+        }
+
+        tr:last-child td {
+            border-bottom: none;
+        }
+
+        tr:hover td {
+            background-color: #fef2f4;
+        }
+
+        .team-name {
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .team-badge {
+            width: 30px;
+            height: 30px;
+            background: var(--sparta-red);
+            color: white;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 800;
+            font-size: 14px;
+        }
+
+        .position-highlight {
+            background-color: rgba(200, 16, 46, 0.08);
+            font-weight: 800;
+        }
+
+        .position-highlight td {
+            font-weight: 700;
+        }
+
+        /* Контакты */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: white;
+            padding: 30px 25px;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.03);
+            border-bottom: 4px solid var(--sparta-red);
+            transition: transform 0.3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .contact-card i {
+            font-size: 38px;
+            color: var(--sparta-red);
+            margin-bottom: 20px;
+        }
+
+        .contact-card h4 {
+            font-size: 20px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+
+        .contact-card p {
+            color: #4a4a6a;
+            font-weight: 500;
+        }
+
+        .contact-card a {
+            color: var(--sparta-dark);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .contact-card a:hover {
+            color: var(--sparta-red);
+        }
+
+        /* Футер */
+        footer {
+            background: var(--sparta-dark);
+            color: white;
+            padding: 40px 0 20px;
+            border-top: 5px solid var(--sparta-red);
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .footer-logo {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+
+        .footer-logo span {
+            color: var(--sparta-red);
+        }
+
+        .socials {
+            display: flex;
+            gap: 20px;
+            font-size: 24px;
+        }
+
+        .socials a {
+            color: white;
+            transition: color 0.3s, transform 0.3s;
+            display: inline-block;
+        }
+
+        .socials a:hover {
+            color: var(--sparta-red);
+            transform: scale(1.1);
+        }
+
+        .copyright {
+            margin-top: 15px;
+            font-size: 14px;
+            opacity: 0.6;
+            letter-spacing: 0.5px;
+        }
+
+        /* Адаптив */
+        @media (max-width: 992px) {
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h2 {
+                font-size: 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul {
+                gap: 15px;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 70px 0;
+            }
+
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .hero p {
+                font-size: 18px;
+            }
+
+            .section-title {
+                font-size: 30px;
+            }
+
+            .match-item {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .match-location {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h2 {
+                font-size: 28px;
+            }
+
+            .logo-text h1 {
+                font-size: 20px;
+            }
+
+            .logo-icon {
+                width: 45px;
+                height: 45px;
+                font-size: 22px;
+            }
+
+            .about-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .stat-number {
+                font-size: 36px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <div class="logo-icon">С</div>
+                <div class="logo-text">
+                    <h1>СПАРТА</h1>
+                    <span>Иркутск</span>
+                </div>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#about">О клубе</a></li>
+                    <li><a href="#team">Состав</a></li>
+                    <li><a href="#schedule">Расписание</a></li>
+                    <li><a href="#standings">Таблица</a></li>
+                    <li><a href="#contacts">Контакты</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Герой -->
+    <section class="hero">
+        <div class="container">
+            <h2>МФК <span>СПАРТА</span> ИРКУТСК</h2>
+            <p>Мини-футбольный клуб, представляющий город Иркутск. Боевой дух, сибирский характер и страсть к победе.</p>
+            <div class="motto">Вперёд, Спарта!</div>
+        </div>
+    </section>
+
+    <!-- О клубе -->
+    <section id="about">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-shield-alt"></i> О клубе</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p><span class="highlight">МФК «Спарта» Иркутск</span> — молодая и амбициозная команда, основанная в 2018 году. За короткое время мы стали одной из самых ярких команд региона, демонстрируя атакующий и зрелищный футбол.</p>
+                    <p>Наш девиз: <strong>«Сила Сибири — в единстве!»</strong>. Мы гордимся своими болельщиками и всегда играем до последней секунды. Домашние матчи проходят в спортивном комплексе «Байкал», который вмещает 1500 зрителей.</p>
+                    <p>Клуб активно развивает детско-юношескую школу, привлекая молодые таланты со всего Приангарья. Наша цель — выход в Высшую лигу и борьба за самые высокие места.</p>
+                </div>
+                <div class="about-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">7</div>
+                        <div class="stat-label">Сезонов в лиге</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Кубка региона</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">24</div>
+                        <div class="stat-label">Игрока в составе</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">1500</div>
+                        <div class="stat-label">Мест на арене</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Состав команды -->
+    <section id="team" style="background: #f1f3f5;">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-users"></i> Основной состав</h2>
+            <div class="team-grid">
+                <!-- Игрок 1 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Алексей Смирнов</div>
+                    <div class="player-position">Вратарь</div>
+                    <div class="player-number">№ 1</div>
+                </div>
+                <!-- Игрок 2 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Дмитрий Ковалёв</div>
+                    <div class="player-position">Защитник</div>
+                    <div class="player-number">№ 4</div>
+                </div>
+                <!-- Игрок 3 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Иван Петров</div>
+                    <div class="player-position">Защитник</div>
+                    <div class="player-number">№ 7</div>
+                </div>
+                <!-- Игрок 4 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Сергей Волков</div>
+                    <div class="player-position">Универсал</div>
+                    <div class="player-number">№ 10</div>
+                </div>
+                <!-- Игрок 5 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Максим Орлов</div>
+                    <div class="player-position">Нападающий</div>
+                    <div class="player-number">№ 9</div>
+                </div>
+                <!-- Игрок 6 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Артём Лебедев</div>
+                    <div class="player-position">Нападающий</div>
+                    <div class="player-number">№ 11</div>
+                </div>
+                <!-- Игрок 7 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Никита Соколов</div>
+                    <div class="player-position">Полузащитник</div>
+                    <div class="player-number">№ 8</div>
+                </div>
+                <!-- Игрок 8 -->
+                <div class="player-card">
+                    <div class="player-avatar"><i class="fas fa-user-circle"></i></div>
+                    <div class="player-name">Павел Морозов</div>
+                    <div class="player-position">Вратарь</div>
+                    <div class="player-number">№ 16</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Расписание матчей -->
+    <section id="schedule">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Ближайшие матчи</h2>
+            <div class="matches-list">
+                <div class="match-item">
+                    <div class="match-date"><i class="far fa-calendar-check"></i> 12 апреля 2025</div>
+                    <div class="match-teams">Спарта <span class="vs">—</span> Байкал</div>
+                    <div class="match-location"><i class="fas fa-map-marker-alt"></i> Иркутск, СК «Байкал»</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-date"><i class="far fa-calendar-check"></i> 19 апреля 2025</div>
+                    <div class="match-teams">Енисей <span class="vs">—</span> Спарта</div>
+                    <div class="match-location"><i class="fas fa-map-marker-alt"></i> Красноярск, «Арена-Север»</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-date"><i class="far fa-calendar-check"></i> 26 апреля 2025</div>
+                    <div class="match-teams">Спарта <span class="vs">—</span> Сибирь</div>
+                    <div class="match-location"><i class="fas fa-map-marker-alt"></i> Иркутск, СК «Байкал»</div>
+                </div>
+                <div class="match-item">
+                    <div class="match-date"><i class="far fa-calendar-check"></i> 3 мая 2025</div>
+                    <div class="match-teams">Динамо <span class="vs">—</span> Спарта</div>
+                    <div class="match-location"><i class="fas fa-map-marker-alt"></i> Барнаул, СК «Победа»</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Турнирная таблица -->
+    <section id="standings" style="background: #f1f3f5;">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-trophy"></i> Турнирная таблица</h2>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Команда</th>
+                            <th>И</th>
+                            <th>В</th>
+                            <th>Н</th>
+                            <th>П</th>
+                            <th>Голы</th>
+                            <th>О</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>1</td>
+                            <td><div class="team-name"><span class="team-badge">Е</span> Енисей</div></td>
+                            <td>18</td>
+                            <td>13</td>
+                            <td>3</td>
+                            <td>2</td>
+                            <td>52 – 21</td>
+                            <td>42</td>
+                        </tr>
+                        <tr>
+                            <td>2</td>
+                            <td><div class="team-name"><span class="team-badge">С</span> Сибирь</div></td>
+                            <td>18</td>
+                            <td>11</td>
+                            <td>4</td>
+                            <td>3</td>
+                            <td>45 – 26</td>
+                            <td>37</td>
+                        </tr>
+                        <tr class="position-highlight">
+                            <td>3</td>
+                            <td><div class="team-name"><span class="team-badge" style="background: #c8102e;">С</span> Спарта</div></td>
+                            <td>18</td>
+                            <td>10</td>
+                            <td>2</td>
+                            <td>6</td>
+                            <td>41 – 30</td>
+                            <td>32</td>
+                        </tr>
+                        <tr>
+                            <td>4</td>
+                            <td><div class="team-name"><span class="team-badge">Б</span> Байкал</div></td>
+                            <td>18</td>
+                            <td>8</td>
+                            <td>5</td>
+                            <td>5</td>
+                            <td>36 – 29</td>
+                            <td>29</td>
+                        </tr>
+                        <tr>
+                            <td>5</td>
+                            <td><div class="team-name"><span class="team-badge">Д</span> Динамо</div></td>
+                            <td>18</td>
+                            <td>6</td>
+                            <td>4</td>
+                            <td>8</td>
+                            <td>28 – 33</td>
+                            <td>22</td>
+                        </tr>
+                        <tr>
+                            <td>6</td>
+                            <td><div class="team-name"><span class="team-badge">А</span> Ангара</div></td>
+                            <td>18</td>
+                            <td>4</td>
+                            <td>3</td>
+                            <td>11</td>
+                            <td>20 – 42</td>
+                            <td>15</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контакты -->
+    <section id="contacts">
+        <div class="container">
+            <h2 class="section-title"><i class="fas fa-phone-alt"></i> Контакты</h2>
+            <div class="contacts-grid">
+                <div class="contact-card">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h4>Адрес</h4>
+                    <p>г. Иркутск, ул. Байкальская, 45<br>СК «Байкал», офис 12</p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-phone"></i>
+                    <h4>Телефон</h4>
+                    <p><a href="tel:+73952123456">+7 (3952) 12-34-56</a><br><a href="tel:+79123456789">+7 (912) 345-67-89</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-envelope"></i>
+                    <h4>Email</h4>
+                    <p><a href="mailto:info@sparta-irk.ru">info@sparta-irk.ru</a><br><a href="mailto:press@sparta-irk.ru">press@sparta-irk.ru</a></p>
+                </div>
+                <div class="contact-card">
+                    <i class="fas fa-clock"></i>
+                    <h4>Режим работы</h4>
+                    <p>Пн–Пт: 10:00 – 19:00<br>Сб: 11:00 – 16:00</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container footer-content">
+            <div class="footer-logo">МФК <span>СПАРТА</span> ИРКУТСК</div>
+            <div class="socials">
+                <a href="#" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                <a href="#" aria-label="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <div class="copyright">
+                © 2025 Мини-футбольный клуб «Спарта» Иркутск. Все права защищены.
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
